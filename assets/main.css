@@ -3979,9 +3979,8 @@ body {
 
 /* Phones: the hero panel keeps a 16px gutter instead of running edge to edge
    (the ≤991 rule above already sizes it at calc(100% - 32px)), and the price
-   block folds into two tidy rows — label + price on top, "сутки/чел." + the
-   3+1 chip underneath — so the promo chip never sits alone on a half-empty
-   line. Six amenities then fill a clean 2 × 3 matrix below. */
+   block folds into two tidy rows — label + price on top, "сутки/чел." centred
+   underneath. Six amenities then fill a clean 2 × 3 matrix below. */
 @media screen and (max-width: 767px) {
     .subhero .price-line {
         display: grid;
@@ -3994,8 +3993,7 @@ body {
 
     .subhero .price-line .price-line__label { grid-area: 1 / 1; }
     .subhero .price-line .price-line__value { grid-area: 1 / 2; }
-    .subhero .price-line .price-line__unit  { grid-area: 2 / 1; justify-self: end; }
-    .subhero .price-line .offer-badge       { grid-area: 2 / 2; justify-self: start; }
+    .subhero .price-line .price-line__unit  { grid-area: 2 / 1 / 3 / 3; justify-self: center; }
 
     /* On a 320px screen the hero label breaks into two lines; balance them so
        the second one never carries a single orphaned word. */
@@ -4693,9 +4691,8 @@ summary:focus-visible,
 }
 
 /* The price block wraps inside the strip on narrow screens. `inline-flex` has no
-   line alignment of its own, so a wrapped row (the 3+1 chip) used to hug the
-   left edge while the row above it was centred. Centre every row, at every
-   width. */
+   line alignment of its own, so a wrapped row used to hug the left edge while
+   the row above it was centred. Centre every row, at every width. */
 .offer-strip__text .price-line {
     justify-content: center;
     text-align: center;
@@ -4712,7 +4709,7 @@ summary:focus-visible,
     flex: none;
 }
 
-/* "Что входит" — four inclusions under the welcome copy, so the 6 000 ₸ offer
+/* "Что входит" — four inclusions under the welcome copy, so the 8 000 ₸ offer
    has a visible content behind it. */
 .included {
     margin-top: 4px;
@@ -4855,7 +4852,7 @@ a:focus-visible > .link-ext {
     font-size: 1.0625rem;
 }
 
-/* Price line: "Проживание · от 6 000 ₸ · сутки/чел" as one phrase that wraps
+/* Price line: "Проживание · от 8 000 ₸ · сутки/чел" as one phrase that wraps
    only between its parts, so it stays composed inside the hero panel, the offer
    strip and the narrow contact column, from 320px up. */
 .price-line {
@@ -4868,7 +4865,7 @@ a:focus-visible > .link-ext {
     line-height: 1.25;
     /* The phrase may wrap between its parts, never inside one of them: the
        phone copy of `p { hyphens: auto }` used to let "Проживание" hyphenate
-       (Прожи-вание) wherever the badge ran out of room. */
+       (Прожи-вание) whenever the line ran out of room. */
     hyphens: none;
 }
 
@@ -6296,7 +6293,7 @@ body.lightbox-open {
 
      • the three service cards' buttons (Instagram)
      • the offer strip's button — the strip itself stays, because its price
-       line ("от 6 000 ₸") is information, not a repeat of the bar
+       line ("от 8 000 ₸") is information, not a repeat of the bar
      • the reviews block's booking row (Instagram, and its only child)
 
    Three entry points survive, each with a job the bar cannot do:
@@ -6828,7 +6825,7 @@ dd {
 }
 
 /* ==========================================================================
-   Address block + route hint (location section) and the 3+1 offer badge
+   Address block + route hint (location section)
    ========================================================================== */
 /* <address> is italic by default — here it is a clean two-line postal address */
 .location-address {
@@ -6860,22 +6857,6 @@ dd {
     width: 20px;
     height: 20px;
     margin-top: 1px;
-}
-
-/* «3+1» — the accent pill that carries the special offer through the page */
-.offer-badge {
-    display: inline-flex;
-    align-items: center;
-    align-self: center;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--color--accent);
-    color: #fff;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .04em;
-    white-space: nowrap;
-    line-height: 1.4;
 }
 
 /* ==========================================================================
